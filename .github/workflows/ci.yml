@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    name: Install and test
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use this checkout as the tap
+        run: |
+          tap=$(brew --repository)/Library/Taps/moatvm/homebrew-tap
+          mkdir -p "$(dirname "$tap")"
+          cp -R "$GITHUB_WORKSPACE" "$tap"
+          brew trust moatvm/tap
+      - run: brew style moatvm/tap/moat
+      - run: brew audit --strict --online moatvm/tap/moat
+      - run: brew install moatvm/tap/moat
+      - run: brew test moatvm/tap/moat
