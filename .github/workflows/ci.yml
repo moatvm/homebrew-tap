@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  formula:
+  formulas:
     name: Install and test
     runs-on: macos-26
     timeout-minutes: 20
@@ -25,8 +25,14 @@ jobs:
           tap=$(brew --repository)/Library/Taps/moatvm/homebrew-tap
           mkdir -p "$(dirname "$tap")"
           cp -R "$GITHUB_WORKSPACE" "$tap"
-          brew trust moatvm/tap
-      - run: brew style moatvm/tap/moat
-      - run: brew audit --strict --online moatvm/tap/moat
+      # First, and as a user does it: without trusting the whole tap.
+      - run: brew install moatvm/tap/moat-web
       - run: brew install moatvm/tap/moat
-      - run: brew test moatvm/tap/moat
+      - name: moat finds moat-web, and both have the same version
+        run: |
+          moat --version
+          test "$(moat web --version)" = "moat-web $(moat --version | cut -d' ' -f2)"
+      - run: brew trust moatvm/tap
+      - run: brew test moatvm/tap/moat moatvm/tap/moat-web
+      - run: brew style moatvm/tap/moat moatvm/tap/moat-web
+      - run: brew audit --strict --online moatvm/tap/moat moatvm/tap/moat-web

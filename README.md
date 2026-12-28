@@ -7,6 +7,14 @@ ingress you control.
 brew install moatvm/tap/moat
 ```
 
+[Sessions in a browser](https://github.com/moatvm/moat/blob/main/docs/web.md) are optional and need one more program.
+It has to be of the same version as `moat`, so upgrade both together:
+
+```bash
+brew install moatvm/tap/moat-web
+moat web
+```
+
 For macOS 26 or newer on Apple silicon. On Linux, [install a
 release](https://github.com/moatvm/moat/blob/main/docs/release.md#installing-a-release).
 
@@ -15,8 +23,9 @@ removes the program; images and logs of your sessions stay in `~/Library/Applica
 
 ## What is installed
 
-The bundle of the release, as it is on GitHub: `moat`, the guest kernel, `mke2fs` and the init process of the VM. The
-formula builds nothing. Its SHA-256 is from the file `SHA256SUMS` that the maintainer has
+The bundle of the release, as it is on GitHub: `moat`, the guest kernel, `mke2fs` and the init process of the VM.
+`moat-web` is an archive of its own in the same release. The formulas build nothing. The SHA-256 of both archives is
+from the file `SHA256SUMS` that the maintainer has
 [signed](https://github.com/moatvm/moat/blob/main/docs/release.md#what-proves-what). Homebrew itself checks only the
 SHA-256.
 
@@ -25,10 +34,10 @@ SHA-256.
 Once the release is published:
 
 ```bash
-./update.sh 0.4.0       # checks the signature, then changes the formula
+./update.sh 0.4.0       # checks the signature, then changes both formulas
 ```
 
-Then commit and push. CI installs the formula on macOS and runs its test.
+Then commit and push. CI installs both on macOS and runs their tests.
 
 ## License
 
