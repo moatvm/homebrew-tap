@@ -1,8 +1,8 @@
 class Moat < Formula
   desc "Run coding agents in a microVM with egress and ingress you control"
   homepage "https://moatvm.dev"
-  url "https://github.com/moatvm/moat/releases/download/v0.4.0/moat-0.4.0-macos-aarch64.tar.gz"
-  sha256 "658e002f2f3cd9248a82f86431738154e5c7553db72712acceff285716c272f4"
+  url "https://github.com/moatvm/moat/releases/download/v0.5.0/moat-0.5.0-macos-aarch64.tar.gz"
+  sha256 "8a0aaba73ea431d41b4ca792a40960b6a8c359af3e004e2d3dbcf8687cc8e6ef"
   # Moat itself, and in the bundle the guest kernel, mke2fs and libarchive. All licenses are in the bundle.
   license all_of: [
     "Apache-2.0",
